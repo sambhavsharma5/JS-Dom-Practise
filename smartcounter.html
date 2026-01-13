@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            background-color: violet;
+            color: black;
+            padding: 20px;
+            margin: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: navy;
+            color: white;
+        }
+        #countDisplay {
+            font-size: 80px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="statusHeader">Status: Active</h1>
+    
+    <div id="countDisplay">0</div>
+
+    <div>
+        <button id="addBtn">INCREASE (+)</button>
+        <button id="subBtn">DECREASE (-)</button>
+    </div>
+
+    <script>
+        // 1. Select Elements
+        const display = document.getElementById("countDisplay");
+        const addBtn = document.getElementById("addBtn");
+        const subBtn = document.getElementById("subBtn");
+        const header = document.getElementById("statusHeader");
+
+        // 2. Define State
+        let count = 0;
+
+        // 3. Helper Function to Update UI
+        const updateDisplay = () => {
+            display.innerText = count;
+
+            if (count < 0) {
+                display.style.color = "red";
+                header.innerText = "Warning: Negative";
+                header.style.color = "red";
+            } else {
+                display.style.color = "black";
+                header.innerText = "Status: Active";
+                header.style.color = "black";
+            }
+        };
+
+        // 4. Event Listeners
+        addBtn.addEventListener("click", () => {
+            count++;
+            updateDisplay();
+        });
+
+        subBtn.addEventListener("click", () => {
+            count--;
+            updateDisplay();
+        });
+    </script>
+
+</body>
+</html>
